@@ -1,0 +1,327 @@
+/* ============================================================
+   App.css - 명언 생성기 전용 스타일
+   ============================================================ */
+
+
+/* ── 페이드 인 애니메이션 정의 ─────────────────────────────
+   @keyframes: 애니메이션의 시작(from)과 끝(to) 상태를 정의합니다.
+   fadeIn: 투명(opacity 0)에서 불투명(opacity 1)으로,
+           살짝 아래에서 제자리로 올라오는 효과입니다.
+   ---------------------------------------------------------- */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px); /* 10px 아래에서 시작 */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* 원래 위치로 */
+  }
+}
+
+
+/* ① 전체 페이지 배경 + 중앙 정렬
+   ---------------------------------------------------------- */
+.page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+
+  /* 다크모드 전환 시 배경색도 부드럽게 변경 */
+  transition: background 0.4s ease;
+}
+
+/* 다크모드: .page에 'dark' 클래스가 붙으면 아래 스타일이 적용됩니다 */
+.page.dark {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+
+/* ② 중앙 메인 카드
+   ---------------------------------------------------------- */
+.main-card {
+  background: rgba(255, 255, 255, 0.97);
+  border-radius: 24px;
+  padding: 48px 40px;
+  max-width: 580px;
+  width: 100%;
+  text-align: center;
+  box-shadow:
+    0 20px 60px rgba(102, 126, 234, 0.35),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+
+  /* 다크모드 전환 애니메이션 */
+  transition: background 0.4s ease, box-shadow 0.4s ease;
+
+  /* 다크모드 토글 버튼 위치 기준점 */
+  position: relative;
+}
+
+/* 다크모드 카드 */
+.dark .main-card {
+  background: rgba(30, 30, 50, 0.97);
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.5),
+    0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ③ 다크모드 토글 버튼 — 카드 우상단에 고정
+   ---------------------------------------------------------- */
+.dark-toggle {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;           /* 원형 버튼 */
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.dark-toggle:hover {
+  transform: scale(1.1);        /* 살짝 커지는 효과 */
+}
+
+.dark .dark-toggle {
+  background: #374151;
+}
+
+
+/* ④ 상단 라벨
+   ---------------------------------------------------------- */
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c3aed;
+  background: linear-gradient(90deg, #ede9fe, #ddd6fe);
+  padding: 5px 14px;
+  border-radius: 999px;
+  transition: background 0.4s ease;
+}
+
+.dark .label {
+  background: linear-gradient(90deg, #3b1f6e, #4c2889);
+  color: #c4b5fd;
+}
+
+
+/* ⑤ 큰 제목
+   ---------------------------------------------------------- */
+.title {
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.dark .title {
+  background: linear-gradient(135deg, #a78bfa, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+
+/* ⑥ 설명 문구
+   ---------------------------------------------------------- */
+.description {
+  font-size: 0.95rem;
+  color: #6b7280;
+  margin: 0;
+  line-height: 1.6;
+  transition: color 0.4s ease;
+}
+
+.dark .description {
+  color: #9ca3af;
+}
+
+
+/* ⑦ 명언 카드 영역
+   ---------------------------------------------------------- */
+.quote-card {
+  width: 100%;
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+  border-left: 5px solid #7c3aed;
+  border-radius: 12px;
+  padding: 28px 24px 18px;
+  text-align: left;
+  box-shadow: 0 2px 12px rgba(124, 58, 237, 0.08);
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  transition: background 0.4s ease;
+}
+
+.dark .quote-card {
+  background: linear-gradient(135deg, #1e1b3a, #2d2152);
+  border-left-color: #a78bfa;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* 명언 본문 — fadeIn 애니메이션 적용 대상 */
+.quote-content {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* 명언 텍스트 */
+.quote-text {
+  font-size: 1.1rem;
+  color: #1f2937;
+  line-height: 1.8;
+  margin: 0;
+  word-break: keep-all;
+  transition: color 0.4s ease;
+}
+
+.dark .quote-text {
+  color: #e5e7eb;
+}
+
+/* 작가 이름 */
+.quote-author {
+  font-size: 0.85rem;
+  color: #7c3aed;
+  font-weight: 600;
+  margin: 0;
+  text-align: right;
+  opacity: 0.8;
+}
+
+.dark .quote-author {
+  color: #a78bfa;
+}
+
+/* 명언이 없을 때 안내 문구 */
+.quote-empty {
+  font-size: 0.95rem;
+  color: #9ca3af;
+  font-style: italic;
+  margin: 0;
+  text-align: center;
+}
+
+
+/* ⑧ 클립보드 복사 버튼
+   ---------------------------------------------------------- */
+.copy-btn {
+  align-self: flex-end;         /* 카드 오른쪽 끝에 배치 */
+  padding: 6px 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #7c3aed;
+  background: rgba(124, 58, 237, 0.1);
+  border: 1px solid rgba(124, 58, 237, 0.3);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(124, 58, 237, 0.2);
+  transform: translateY(-1px);
+}
+
+/* 복사 완료 상태 */
+.copy-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+  transform: none;
+}
+
+.dark .copy-btn {
+  color: #a78bfa;
+  background: rgba(167, 139, 250, 0.1);
+  border-color: rgba(167, 139, 250, 0.3);
+}
+
+.dark .copy-btn:hover {
+  background: rgba(167, 139, 250, 0.2);
+}
+
+
+/* ⑨ 명언 생성 버튼
+   ---------------------------------------------------------- */
+.generate-btn {
+  width: 100%;
+  padding: 15px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  letter-spacing: 0.03em;
+}
+
+.generate-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+}
+
+.generate-btn:active {
+  transform: translateY(0px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.dark .generate-btn {
+  background: linear-gradient(135deg, #4c1d95 0%, #5b21b6 100%);
+  box-shadow: 0 4px 15px rgba(76, 29, 149, 0.5);
+}
+
+.dark .generate-btn:hover {
+  box-shadow: 0 8px 25px rgba(76, 29, 149, 0.6);
+}
+
+
+/* ============================================================
+   반응형 — 모바일 (480px 이하)
+   ============================================================ */
+@media (max-width: 480px) {
+  .main-card {
+    padding: 40px 20px 32px;
+    gap: 18px;
+    border-radius: 18px;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .quote-text {
+    font-size: 1rem;
+  }
+
+  .quote-card {
+    padding: 22px 18px 14px;
+  }
+
+  .dark-toggle {
+    top: 14px;
+    right: 14px;
+  }
+}
